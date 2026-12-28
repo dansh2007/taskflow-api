@@ -1,6 +1,7 @@
 import { HttpError, json } from './http.js';
 import { authRoute, currentUser } from './auth.js';
 import { resourceRoute } from './resources.js';
+import { changeStatus } from './status.js';
 
 export default {
   async fetch(request, env) {
@@ -19,6 +20,23 @@ export default {
           request,
           env.DB,
           path
+        );
+      }
+
+      const statusMatch =
+        /^\/api\/tasks\/([^/]+)\/status\/?$/.exec(path);
+
+      if (statusMatch) {
+        const user = await currentUser(
+          request,
+          env.DB
+        );
+
+        return await changeStatus(
+          request,
+          env.DB,
+          statusMatch[1],
+          user.id
         );
       }
 

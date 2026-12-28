@@ -6,7 +6,8 @@
     "deploy": "wrangler deploy",
     "dev": "wrangler dev",
     "start": "wrangler dev",
-    "test": "vitest"
+    "test": "node --test scripts/status-api-check.mjs",
+    "test:vitest": "vitest run"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.4.3",
